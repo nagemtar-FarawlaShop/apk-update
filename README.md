@@ -1,10 +1,14 @@
 # تحديثات Android OTA — Syria 360
 
-هذا المستودع العام مخصص لتوثيق وتنسيق تحديثات OTA لتطبيق Android الرسمي. الخريطة الكاملة وأدوار المشاريع في [PROJECT_MAP_AR.md](PROJECT_MAP_AR.md).
+هذا المستودع العام هو بوابة تشغيل قناة تحديث Android OTA. الخريطة الكاملة وأدوار المشاريع في [PROJECT_MAP_AR.md](PROJECT_MAP_AR.md).
 
-سورس التطبيق موجود في المستودع الخاص [apk](https://github.com/nagemtar-FarawlaShop/apk). النشر الفعلي لتحديثات JavaScript يتم حاليًا عبر Expo EAS من GitHub Actions workflow `Publish Expo OTA Update` في `apk`. يحتاج workflow إلى secret باسم `EXPO_TOKEN`. وجود هذا المستودع أو تحديث ملف فيه لا يرسل OTA بذاته.
+سورس التطبيق موجود في المستودع الخاص [apk](https://github.com/nagemtar-FarawlaShop/apk). شغّل من **Actions** إجراء `Publish Android OTA through apk` على `main` واختر `preview` أو `production`. يرسل الإجراء `repository_dispatch` إلى workflow الخاص `Publish Expo OTA Update` في `apk`، حيث تُراجع هوية EAS والحزمة والقناة وruntime قبل النشر. Expo EAS هي خدمة الاستقبال التي يتصل بها التطبيق؛ هذا المستودع لا يستضيف حزم التحديث.
 
-استخدم هذا المستودع لسجلات التحديثات وبياناتها وتعليمات التشغيل المتوافقة مع EAS. لا ترفع سورس التطبيق أو الأسرار. لا تستخدمه لتوزيع APK يدوي على أنه OTA، ولا تدّعِ نشر تحديث إلا بعد نجاح workflow والتحقق من تحديث EAS والقناة المقصودة.
+Syria 360 منتج واحد له عميل Android في `apk` وعميل Windows في `exe`. كل ميزة للمستخدم تشمل التطبيقين افتراضيًا؛ هذا المستودع يخص تنسيق ونشر تحديث Android فقط. التطبيق نفسه يتصل بخدمة Expo EAS، ولا يحمّل حزمة OTA مباشرة من GitHub `apk-update`.
+
+إعداد التشغيل يتطلب Actions secret `GH_DISPATCH_TOKEN` هنا، محدودًا بمستودع `apk` وبصلاحيتي `Contents: write` لإرسال الحدث و`Actions: read` لمتابعة نتيجة النشر. يبقى `EXPO_TOKEN` في أسرار المستودع الخاص `apk`. أنشئ فيه بيئة `production` وحدد مراجعين مطلوبين قبل نشر الإنتاج. لا تضع أسرارًا هنا، ولا تعلن تحديثًا منشورًا قبل نجاح workflow وظهوره في EAS للقناة المقصودة.
+
+بعد التشغيل، تحقق من نجاح إجراء البوابة هنا ومن نجاح `Publish Expo OTA Update` في `apk`، ومن أن القناة وruntime يطابقان APK المثبت. لا تستخدم هذا المستودع لتوزيع APK يدويًا على أنه OTA.
 
 تغييرات JavaScript والواجهة المتوافقة مع runtime يمكن أن تصل عبر OTA. تغييرات Native أو الصلاحيات أو مكتبات Native تحتاج إصدار APK/AAB جديدًا من `apk`، مع مطابقة package والتوقيع و`versionCode`.
 

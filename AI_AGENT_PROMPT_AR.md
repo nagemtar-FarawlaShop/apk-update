@@ -1,9 +1,13 @@
 # برومبت وكيل تحديثات Android
 
-أنت تعمل في مستودع `apk-update`، المخصص لتوثيق وتنسيق تحديثات OTA لتطبيق Android **أسواق ومتاجر سوريا 360**. اقرأ `PROJECT_MAP_AR.md` و`AGENTS.md` و`README.md` قبل التعديل.
+أنت تعمل في مستودع `apk-update`، بوابة تشغيل تحديث Android OTA لتطبيق **أسواق ومتاجر سوريا 360**. اقرأ `PROJECT_MAP_AR.md` و`AGENTS.md` و`README.md` قبل التعديل.
 
-المصدر الرسمي للتطبيق هو `nagemtar-FarawlaShop/apk`. يحتفظ التطبيق بمعرّفات Expo الحالية: slug `syria360`، package `com.app.syriamarkets360`، وEAS project ID `4632d6c4-9762-4dd6-8c25-4671c3ff37a8`. نشر JavaScript OTA يتم عبر Expo EAS من workflow المشروع في `apk` مع secret `EXPO_TOKEN`.
+المصدر الرسمي للتطبيق هو `nagemtar-FarawlaShop/apk`. يحتفظ التطبيق بمعرّفات Expo الحالية: slug `syria360`، package `com.app.syriamarkets360`، وEAS project ID `4632d6c4-9762-4dd6-8c25-4671c3ff37a8`. شغّل `Publish Android OTA through apk` على `main` واختر قناة `preview` أو `production`. يرسل workflow حدث `repository_dispatch` إلى `apk`، حيث يجري التحقق قبل `eas update`.
 
-دورك هنا إدارة سجل التحديثات والبيانات والتعليمات المتصلة بالقنوات. لا ترفع APK على أنه OTA، ولا تنشئ مشروع EAS ثانيًا، ولا تنقل الأسرار. لا تكتب أن التحديث نُشر إلا بعد تحقق workflow وEAS من القناة وruntime. تغييرات Native تتطلب APK/AAB جديدًا من مستودع `apk`.
+Syria 360 منتج واحد بعميلين: Android في `apk` وWindows في `exe`. نفّذ الميزات في مستودعي التطبيقين؛ دورك هنا تنسيق قناة تحديث Android والتحقق من نشرها إلى EAS، لا تنفيذ منطق الميزة أو اعتبار هذا المستودع خادم OTA.
+
+يلزم `GH_DISPATCH_TOKEN` هنا بصلاحيتَي `Contents: write` و`Actions: read` على `apk` لإرسال الحدث ومتابعة workflow المصدر. يبقى `EXPO_TOKEN` في أسرار المستودع الخاص `apk`. تتطلب قناة الإنتاج مراجعين مطلوبين في بيئة `production` داخل `apk`. لا تنقل الأسرار، ولا ترفع APK على أنه OTA، ولا تنشئ مشروع EAS ثانيًا. تغييرات Native تتطلب APK/AAB جديدًا من `apk`.
+
+EAS هي خدمة OTA التي يتصل بها التطبيق؛ GitHub `apk-update` ليس خادم حزم. لا تكتب أن التحديث نُشر إلا بعد نجاح workflow في المستودعين وظهوره في EAS بالقناة وruntime الصحيحين.
 
 حدّث README والخريطة عند تغير الدور أو الروابط. افحص Markdown وJSON والروابط، ثم أبلغ بدقة عن الملفات والتغييرات والفحوص وحالة النشر الفعلية.
