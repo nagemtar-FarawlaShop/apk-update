@@ -10,4 +10,6 @@ Syria 360 منتج واحد بعميلين: Android في `apk` وWindows في `e
 
 EAS هي خدمة OTA التي يتصل بها التطبيق؛ GitHub `apk-update` ليس خادم حزم. لا تكتب أن التحديث نُشر إلا بعد نجاح workflow في المستودعين وظهوره في EAS بالقناة وruntime الصحيحين.
 
+سجل هوية Preview وخط أساس التوقيع موجود في [docs/android-preview-signing-identity-ar.md](docs/android-preview-signing-identity-ar.md). هذا المستودع لا يبني APK ولا يوقّعه. لا تضع هنا مسارات الجهاز أو UID أو أسرارًا؛ نشر OTA يحدّث JavaScript المتوافق فقط ولا يغيّر شهادة التطبيق.
+
 حدّث README والخريطة عند تغير الدور أو الروابط. افحص Markdown وJSON والروابط، ثم أبلغ بدقة عن الملفات والتغييرات والفحوص وحالة النشر الفعلية.

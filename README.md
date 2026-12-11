@@ -12,6 +12,8 @@ Syria 360 منتج واحد له عميل Android في `apk` وعميل Windows 
 
 تغييرات JavaScript والواجهة المتوافقة مع runtime يمكن أن تصل عبر OTA. تغييرات Native أو الصلاحيات أو مكتبات Native تحتاج إصدار APK/AAB جديدًا من `apk`، مع مطابقة package والتوقيع و`versionCode`.
 
+مرجع هوية Android Preview وخط أساس النسخة المثبتة وسجل builds هو [سجل هوية التوقيع](docs/android-preview-signing-identity-ar.md). هذا المستودع العام ينسخ بيانات الإصدار والبصمات العامة فقط؛ لا يحتوي مسارات جهاز أو UID أو أسرار توقيع. بوابة OTA لا تنشئ APK ولا تغيّر شهادته.
+
 ## تعليمات الوكلاء
 
 اقرأ [AGENTS.md](AGENTS.md)، [AI_AGENT_PROMPT_AR.md](AI_AGENT_PROMPT_AR.md)، و[PROJECT_MAP_AR.md](PROJECT_MAP_AR.md) قبل تعديل السجلات أو إعدادات التحديث.
